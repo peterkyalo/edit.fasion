@@ -58,14 +58,16 @@
                         <td class="px-3 py-2.5 uppercase">{{ $p->gender }}</td>
                         <td class="px-3 py-2.5 text-right"><p class="font-black {{ $p->is_on_sale ? 'text-sale' : '' }}">{{ money($p->price) }}</p>@if ($p->is_on_sale)<p class="text-muted line-through">{{ money($p->compare_at_price) }}</p>@endif</td>
                         <td class="px-3 py-2.5 text-right font-bold {{ $p->total_stock <= 5 ? 'text-[#b57b00]' : '' }}">{{ $p->total_stock }}</td>
-                        <td class="px-3 py-2.5">
+                        <td class="px-3 py-2.5 align-middle">
                             <span class="status-badge {{ $p->is_active ? 'status-delivered' : 'status-cancelled' }}">{{ $p->is_active ? 'Active' : 'Draft' }}</span>
                             @if ($p->is_featured) <span class="status-badge status-processing ml-1">Featured</span>@endif
                         </td>
-                        <td class="px-4 py-2.5 text-right whitespace-nowrap">
+                        <td class="px-4 py-2.5 text-right whitespace-nowrap align-middle">
+                            <div class="admin-product-actions inline-flex items-center justify-end gap-2">
                             <a href="{{ route('admin.products.edit', $p) }}" class="font-bold underline mr-3">Edit</a>
                             <form action="{{ route('admin.products.toggle', $p) }}" method="POST" class="inline">@csrf<button type="submit" class="text-muted hover:text-black mr-3">{{ $p->is_active ? 'Unpublish' : 'Publish' }}</button></form>
                             <form action="{{ route('admin.products.destroy', $p) }}" method="POST" class="inline" data-confirm="Delete '{{ $p->name }}'? This cannot be undone.">@csrf @method('DELETE')<button type="submit" class="text-sale font-bold hover:underline">Delete</button></form>
+                            </div>
                         </td>
                     </tr>
                 @empty

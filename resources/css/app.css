@@ -15,13 +15,20 @@
 /* Shared modern control styling */
 button {
     cursor: pointer;
-    border-radius: 8px;
-    min-height: 32px;
-    border: 1px solid #c9c9c9;
-    background: #f2f2f2;
+    border-radius: 0;
+    min-height: 24px;
+    height: auto;
+    border: 0;
+    background: #e5e5e5;
     color: #2d2d2d;
-    padding: 0.45rem 0.75rem;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.10);
+    padding: 0.25rem 0.5rem;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 900;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: none;
     transition:
         color 160ms ease,
         background-color 160ms ease,
@@ -30,10 +37,10 @@ button {
         transform 160ms ease;
 }
 button:hover:not(:disabled) {
-    transform: translateY(-1px);
-    background: #dedede;
-    border-color: #b8b8b8;
-    box-shadow: 0 5px 12px rgb(0 0 0 / 0.16);
+    transform: none;
+    background: #d2d2d2;
+    border: 0;
+    box-shadow: none;
 }
 button:active:not(:disabled) {
     transform: translateY(0);
@@ -46,9 +53,17 @@ button:disabled {
 .btn-bag,
 .btn-dark,
 .btn-outline {
-    border-radius: 8px;
-    border-width: 1px;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+    border-radius: 0;
+    border-width: 0;
+    box-shadow: none;
+    height: auto;
+    min-height: 24px;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 900;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
     transition:
         transform 160ms ease,
         box-shadow 160ms ease,
@@ -58,75 +73,139 @@ button:disabled {
 .btn-bag:hover,
 .btn-dark:hover,
 .btn-outline:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 18px rgb(0 0 0 / 0.14);
+    transform: none;
+    box-shadow: none;
 }
 .btn-bag:active,
 .btn-dark:active,
 .btn-outline:active {
     transform: translateY(0);
-    box-shadow: 0 2px 5px rgb(0 0 0 / 0.12);
+    box-shadow: none;
 }
-.btn-bag { border-color: var(--color-bag); }
-.btn-dark { border-color: var(--color-ink); }
-.btn-outline { border-width: 2px; border-color: #000; }
+.btn-bag { border: 0; background: var(--color-bag); color: #fff; }
+.btn-dark { border: 0; background: var(--color-ink); color: #fff; }
+.btn-outline { border: 0; background: #fff; color: #000; }
+.btn-bag:hover { background: #016c39; }
+.btn-dark:hover { background: #000; }
+.btn-outline:hover { background: #e5e5e5; }
+
+.admin-shell table td:last-child button,
+.admin-shell table td:last-child a {
+    border-radius: 0;
+    min-height: 24px;
+    height: auto;
+    border: 0;
+    padding: 0.25rem 0.5rem;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 900;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+.admin-shell table td:last-child button.text-sale,
+.admin-shell table td:last-child a.text-sale {
+    background: #d01345;
+    color: #fff;
+}
+.admin-shell table td:last-child button.text-sale:hover,
+.admin-shell table td:last-child a.text-sale:hover {
+    background: #a90f38;
+    color: #fff;
+}
 
 .admin-shell table td:last-child a,
 .admin-shell table td:last-child button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 32px;
-    border: 1px solid #c9c9c9;
-    background: #f2f2f2;
+    min-height: 24px;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    background: #e5e5e5;
     color: #2d2d2d;
+    padding: 0.25rem 0.5rem;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 900;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
     text-decoration: none;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.10);
+    box-shadow: none;
 }
 .admin-shell table td:last-child a:hover,
 .admin-shell table td:last-child button:hover {
-    background: #dedede;
-    border-color: #b8b8b8;
-    color: #000;
+    background: #d2d2d2;
+    border: 0;
+    color: #2d2d2d;
 }
 .admin-shell table td:last-child button.text-sale,
 .admin-shell table td:last-child a.text-sale {
-    border-color: rgb(208 19 69 / 0.35);
-    background: rgb(208 19 69 / 0.09);
-    color: #d01345;
+    border: 0;
+    background: #d01345;
+    color: #fff;
 }
 .admin-shell table td:last-child button.text-sale:hover,
 .admin-shell table td:last-child a.text-sale:hover {
-    background: rgb(208 19 69 / 0.18);
-    border-color: rgb(208 19 69 / 0.55);
+    background: #a90f38;
+    border: 0;
+    color: #fff;
 }
 
 .admin-shell a[href*="/edit"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 32px;
-    border: 1px solid #018849;
-    border-radius: 8px;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
     background: #018849;
     color: #fff;
-    padding: 0.45rem 0.75rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 900;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    white-space: nowrap;
     text-decoration: none;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.10);
+    box-shadow: none;
 }
 .admin-shell a[href*="/edit"]:hover {
     background: #016c39;
-    border-color: #016c39;
+    border: 0;
     color: #fff;
 }
 .admin-shell table td:last-child a[href*="/edit"] {
-    border: 1px solid #018849;
+    border: 0;
+    border-radius: 0;
     background: #018849;
     color: #fff;
 }
 .admin-shell table td:last-child a[href*="/edit"]:hover {
     background: #016c39;
-    border-color: #016c39;
+    border: 0;
+    color: #fff;
+}
+
+.admin-shell button[data-modal-form].underline {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background: #018849;
+    color: #fff;
+    padding: 0.25rem 0.5rem;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 900;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: none;
+}
+.admin-shell button[data-modal-form].underline:hover {
+    background: #016c39;
     color: #fff;
 }
 
