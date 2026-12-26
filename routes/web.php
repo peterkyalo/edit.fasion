@@ -111,5 +111,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/settings', [Admin\SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings', [Admin\SettingController::class, 'update'])->name('settings.update');
+        Route::get('/mpesa', [Admin\SettingController::class, 'mpesa'])->name('mpesa.index');
+        Route::post('/mpesa', [Admin\SettingController::class, 'updateMpesa'])->name('mpesa.update');
     });
 });

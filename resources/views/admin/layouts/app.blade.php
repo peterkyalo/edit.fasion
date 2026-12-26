@@ -21,12 +21,13 @@
         ['label' => 'Banners', 'route' => 'admin.banners.index', 'pattern' => 'admin/banners*', 'icon' => 'M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6'],
         ['label' => 'Promo Codes', 'route' => 'admin.coupons.index', 'pattern' => 'admin/coupons*', 'icon' => 'M3 8h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4V8z'],
         ['label' => 'Customers', 'route' => 'admin.customers.index', 'pattern' => 'admin/customers*', 'icon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6'],
+        ['label' => 'M-Pesa', 'route' => 'admin.mpesa.index', 'pattern' => 'admin/mpesa*', 'icon' => 'M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6'],
         ['label' => 'Settings', 'route' => 'admin.settings.index', 'pattern' => 'admin/settings*', 'icon' => 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-1-3-2 .5-1.5-1.5.5-2-3-1-1 2H10l-1-2-3 1 .5 2L5 8.5 3 8 2 11l2 1v2l-2 1 1 3 2-.5L8.5 19 8 21l3 1 1-2h2l1 2 3-1-.5-2L19 18l2 .5 1-3-2-1v-2z'],
     ];
 @endphp
 <div class="flex min-h-screen">
     {{-- Sidebar --}}
-    <aside class="w-[240px] shrink-0 bg-ink text-white flex flex-col fixed inset-y-0 left-0 z-40 -translate-x-full transition-transform lg:static lg:translate-x-0" id="admin-sidebar">
+    <aside class="w-[240px] shrink-0 bg-ink text-white flex flex-col fixed inset-y-0 left-0 z-40 -translate-x-full transition-transform lg:translate-x-0" id="admin-sidebar">
         <div class="h-[68px] px-5 flex items-center justify-between border-b border-white/10">
             <a href="{{ route('admin.dashboard') }}" class="text-[28px] font-black uppercase tracking-tighter leading-none">EDIT<span class="text-lime">.</span></a>
             <span class="text-[10px] font-black uppercase tracking-widest border border-lime text-lime px-1.5 py-0.5">ADMIN</span>
@@ -50,7 +51,7 @@
     </aside>
 
     {{-- Main content --}}
-    <div class="flex-1 min-w-0 flex flex-col">
+    <div class="flex-1 min-w-0 flex flex-col lg:ml-[240px]">
         <header class="h-[68px] bg-white border-b border-hairline px-5 sm:px-8 flex items-center justify-between sticky top-0 z-30">
             <div class="flex items-center gap-3">
                 <button type="button" id="admin-menu-btn" class="lg:hidden p-1.5" aria-label="Menu">

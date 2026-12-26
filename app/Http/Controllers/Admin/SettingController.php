@@ -17,17 +17,15 @@ class SettingController extends Controller
         return view('admin.settings.index', compact('settings'));
     }
 
-    public function update(Request $request): RedirectResponse
+    public function mpesa(): View
+    {
+        $settings = Setting::pluck('value', 'key')->all();
+        return view('admin.settings.mpesa', compact('settings'));
+    }
+
+    public function updateMpesa(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'store_name' => ['required', 'string', 'max:100'],
-            'promo_bar_text' => ['nullable', 'string', 'max:300'],
-            'free_shipping_threshold' => ['required', 'numeric', 'min:0'],
-            'standard_shipping' => ['required', 'numeric', 'min:0'],
-            'express_shipping' => ['required', 'numeric', 'min:0'],
-            'contact_email' => ['required', 'email'],
-            'contact_phone' => ['nullable', 'string', 'max:50'],
-            'currency' => ['required', 'in:KES,GBP,USD'],
             'mpesa_mode' => ['required', 'in:demo,live'],
             'mpesa_env' => ['required', 'in:sandbox,live'],
             'mpesa_shortcode' => ['nullable', 'string', 'max:30'],
@@ -57,9 +55,29 @@ class SettingController extends Controller
         }
 
         foreach ($data as $key => $value) {
-            if (in_array($key, ['mpesa_consumer_key', 'mpesa_consumer_secret', 'mpesa_passkey'], true) && $value === '') {
+            if (in_array($key, ['mpesa_consumer_key', 'mpesa_consumer_secret', 'mpesa_passkey'], true) && blank($value)) {
                 continue;
             }
+            Setting::updateOrCreate(['key' => $key], ['value' => (string) $value]);
+        }
+
+        return back()->with('success', 'M-Pesa configuration saved.');
+    }
+
+    public function update(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'store_name' => ['required', 'string', 'max:100'],
+            'promo_bar_text' => ['nullable', 'string', 'max:300'],
+            'free_shipping_threshold' => ['required', 'numeric', 'min:0'],
+            'standard_shipping' => ['required', 'numeric', 'min:0'],
+            'express_shipping' => ['required', 'numeric', 'min:0'],
+            'contact_email' => ['required', 'email'],
+            'contact_phone' => ['nullable', 'string', 'max:50'],
+            'currency' => ['required', 'in:KES,GBP,USD'],
+        ]);
+
+        foreach ($data as $key => $value) {
             Setting::updateOrCreate(['key' => $key], ['value' => (string) $value]);
         }
 
