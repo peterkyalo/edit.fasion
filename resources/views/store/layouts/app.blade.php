@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen flex flex-col bg-white">
+<body class="store-shell min-h-screen flex flex-col bg-white">
     @include('store.partials.header')
 
     @if (session('success') || session('error') || $errors->any())

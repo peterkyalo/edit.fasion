@@ -19,7 +19,7 @@
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Order #, name or email..." class="field h-9 text-xs max-w-xs">
         <input type="date" name="from" value="{{ request('from') }}" class="field h-9 text-xs w-auto">
         <input type="date" name="to" value="{{ request('to') }}" class="field h-9 text-xs w-auto">
-        <button type="submit" class="bg-ink text-white px-4 h-9 text-xs font-black uppercase">Search</button>
+        <button type="submit" class="btn-dark h-9 text-xs px-4">Search</button>
         <a href="{{ route('admin.orders.index') }}" class="px-2 h-9 flex items-center text-xs underline text-muted">Reset</a>
     </form>
 

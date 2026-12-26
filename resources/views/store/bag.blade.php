@@ -46,7 +46,7 @@
                 <form action="{{ route('bag.coupon') }}" method="POST" class="mb-5 flex" id="coupon-form">
                     @csrf
                     <input type="text" name="code" value="{{ $cart->coupon_code }}" placeholder="Promo code" class="field h-10 text-xs uppercase">
-                    <button type="submit" class="bg-ink text-white px-4 text-xs font-black uppercase h-10 shrink-0">Apply</button>
+                    <button type="submit" class="btn-dark px-4 text-xs h-10 shrink-0">Apply</button>
                 </form>
                 <p id="coupon-message" class="text-xs mb-3 hidden"></p>
 

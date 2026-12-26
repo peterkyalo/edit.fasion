@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-surface text-ink min-h-screen">
+<body class="admin-shell bg-surface text-ink min-h-screen">
 @php
     $nav = [
         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin', 'icon' => 'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z'],

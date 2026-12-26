@@ -7,7 +7,7 @@
 <div class="bg-white border border-hairline">
     <form method="GET" class="p-4 border-b border-hairline flex gap-2">
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Search name or email..." class="field h-9 text-xs max-w-xs">
-        <button type="submit" class="bg-ink text-white px-4 h-9 text-xs font-black uppercase">Search</button>
+        <button type="submit" class="btn-dark h-9 text-xs px-4">Search</button>
     </form>
     <div class="overflow-x-auto">
         <table class="w-full text-xs">

@@ -28,7 +28,7 @@
                 <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
                 <option value="draft" {{ request('status') === 'draft' ? 'selected' : '' }}>Draft</option>
             </select>
-            <button type="submit" class="bg-ink text-white px-4 h-9 text-xs font-black uppercase">Filter</button>
+            <button type="submit" class="btn-dark h-9 text-xs px-4">Filter</button>
             <a href="{{ route('admin.products.index') }}" class="px-2 h-9 flex items-center text-xs underline text-muted">Reset</a>
         </form>
         <a href="{{ route('admin.products.create') }}" class="btn-bag h-9 text-xs px-4">+ Add Product</a>

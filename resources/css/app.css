@@ -12,6 +12,87 @@
     }
 }
 
+/* Shared modern control styling */
+.btn-bag,
+.btn-dark,
+.btn-outline {
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease,
+        border-color 160ms ease;
+}
+.btn-bag:hover,
+.btn-dark:hover,
+.btn-outline:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgb(0 0 0 / 0.14);
+}
+.btn-bag:active,
+.btn-dark:active,
+.btn-outline:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.12);
+}
+
+.admin-shell button:not(:has(svg)),
+.store-shell button:not(:has(svg)) {
+    cursor: pointer;
+    border-radius: 8px;
+    transition:
+        color 160ms ease,
+        background-color 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease;
+}
+.admin-shell button:not(:has(svg)):hover,
+.store-shell button:not(:has(svg)):hover {
+    transform: translateY(-1px);
+}
+.admin-shell button:disabled,
+.store-shell button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+}
+.btn-bag:focus-visible,
+.btn-dark:focus-visible,
+.btn-outline:focus-visible,
+.admin-shell button:focus-visible,
+.store-shell button:focus-visible,
+.store-shell a:focus-visible {
+    outline: 3px solid rgb(204 255 0 / 0.75);
+    outline-offset: 2px;
+}
+
+/* Admin table actions should remain compact and readable */
+.admin-shell table td:last-child,
+.admin-shell table th:last-child {
+    min-width: 210px;
+}
+.admin-shell table td:last-child {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+.admin-shell table td:last-child form {
+    margin-left: 0.35rem;
+}
+.admin-shell table td:last-child a,
+.admin-shell table td:last-child button {
+    border-radius: 6px;
+    padding: 0.42rem 0.55rem;
+}
+.admin-shell table td:last-child a:hover,
+.admin-shell table td:last-child button:hover {
+    background: rgb(45 45 45 / 0.07);
+}
+.admin-shell table td:last-child button.text-sale:hover {
+    background: rgb(208 19 69 / 0.09);
+}
+
 @theme {
     --font-sans: "Jost", "Futura PT", "Tahoma", "Geneva", "Verdana", Arial, sans-serif;
 
