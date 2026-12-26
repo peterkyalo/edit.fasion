@@ -7,6 +7,7 @@ use App\Models\Setting;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class SettingController extends Controller
 {
@@ -30,12 +31,35 @@ class SettingController extends Controller
             'mpesa_mode' => ['required', 'in:demo,live'],
             'mpesa_env' => ['required', 'in:sandbox,live'],
             'mpesa_shortcode' => ['nullable', 'string', 'max:30'],
+            'mpesa_transaction_type' => ['required', 'in:CustomerPayBillOnline,CustomerBuyGoodsOnline'],
+            'mpesa_callback_url' => ['nullable', 'url', 'max:255'],
             'mpesa_consumer_key' => ['nullable', 'string', 'max:255'],
             'mpesa_consumer_secret' => ['nullable', 'string', 'max:255'],
             'mpesa_passkey' => ['nullable', 'string', 'max:255'],
         ]);
 
+        if ($data['mpesa_mode'] === 'live') {
+            $saved = Setting::whereIn('key', ['mpesa_consumer_key', 'mpesa_consumer_secret', 'mpesa_passkey'])
+                ->pluck('value', 'key');
+            $missing = [];
+            foreach (['mpesa_consumer_key', 'mpesa_consumer_secret', 'mpesa_passkey'] as $key) {
+                $value = filled($data[$key]) ? $data[$key] : ($saved[$key] ?? null);
+                if (! filled($value)) {
+                    $missing[$key] = 'This credential is required in live M-Pesa mode.';
+                }
+            }
+            if (! filled($data['mpesa_shortcode'])) {
+                $missing['mpesa_shortcode'] = 'A business shortcode is required in live M-Pesa mode.';
+            }
+            if ($missing) {
+                throw ValidationException::withMessages($missing);
+            }
+        }
+
         foreach ($data as $key => $value) {
+            if (in_array($key, ['mpesa_consumer_key', 'mpesa_consumer_secret', 'mpesa_passkey'], true) && $value === '') {
+                continue;
+            }
             Setting::updateOrCreate(['key' => $key], ['value' => (string) $value]);
         }
 

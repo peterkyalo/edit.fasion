@@ -60,17 +60,21 @@ class MpesaService
         $timestamp = now()->format('YmdHis');
         $shortcode = (string) setting('mpesa_shortcode', '174379');
         $password = base64_encode($shortcode . setting('mpesa_passkey') . $timestamp);
+        $callbackUrl = filled(setting('mpesa_callback_url'))
+            ? (string) setting('mpesa_callback_url')
+            : route('mpesa.callback');
+        $transactionType = (string) setting('mpesa_transaction_type', 'CustomerPayBillOnline');
 
         $response = Http::withToken($token)->timeout(20)->post($this->baseUrl() . '/mpesa/stkpush/v1/processrequest', [
             'BusinessShortCode' => $shortcode,
             'Password' => $password,
             'Timestamp' => $timestamp,
-            'TransactionType' => 'CustomerPayBillOnline',
+            'TransactionType' => $transactionType,
             'Amount' => $amount,
             'PartyA' => $normalized,
             'PartyB' => $shortcode,
             'PhoneNumber' => $normalized,
-            'CallBackURL' => route('mpesa.callback'),
+            'CallBackURL' => $callbackUrl,
             'AccountReference' => $order->order_number,
             'TransactionDesc' => 'EDIT. Fashion Order ' . $order->order_number,
         ]);

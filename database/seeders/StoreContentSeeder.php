@@ -23,6 +23,8 @@ class StoreContentSeeder extends Seeder
             'mpesa_mode' => 'demo',
             'mpesa_env' => 'sandbox',
             'mpesa_shortcode' => '174379',
+            'mpesa_transaction_type' => 'CustomerPayBillOnline',
+            'mpesa_callback_url' => '',
             'mpesa_consumer_key' => '',
             'mpesa_consumer_secret' => '',
             'mpesa_passkey' => '',

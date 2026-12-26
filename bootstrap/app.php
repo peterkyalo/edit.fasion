@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => IsAdmin::class,
         ]);
+        $middleware->validateCsrfTokens(except: [
+            'mpesa/callback',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -46,11 +46,16 @@
                 <option value="live" {{ old('mpesa_env', $settings['mpesa_env'] ?? 'sandbox') === 'live' ? 'selected' : '' }}>Production</option>
             </select></div>
             <div><label class="field-label">Business Shortcode</label><input type="text" name="mpesa_shortcode" value="{{ old('mpesa_shortcode', $settings['mpesa_shortcode'] ?? '174379') }}" class="field"></div>
-            <div><label class="field-label">Consumer Key</label><input type="text" name="mpesa_consumer_key" value="{{ old('mpesa_consumer_key', $settings['mpesa_consumer_key'] ?? '') }}" class="field" autocomplete="off"></div>
-            <div><label class="field-label">Consumer Secret</label><input type="password" name="mpesa_consumer_secret" value="{{ old('mpesa_consumer_secret', $settings['mpesa_consumer_secret'] ?? '') }}" class="field" autocomplete="off"></div>
-            <div><label class="field-label">Lip na M-Pesa Passkey</label><input type="password" name="mpesa_passkey" value="{{ old('mpesa_passkey', $settings['mpesa_passkey'] ?? '') }}" class="field" autocomplete="off"></div>
+            <div><label class="field-label">Transaction Type</label><select name="mpesa_transaction_type" class="field">
+                <option value="CustomerPayBillOnline" {{ old('mpesa_transaction_type', $settings['mpesa_transaction_type'] ?? 'CustomerPayBillOnline') === 'CustomerPayBillOnline' ? 'selected' : '' }}>Paybill (CustomerPayBillOnline)</option>
+                <option value="CustomerBuyGoodsOnline" {{ old('mpesa_transaction_type', $settings['mpesa_transaction_type'] ?? 'CustomerPayBillOnline') === 'CustomerBuyGoodsOnline' ? 'selected' : '' }}>Buy Goods / Till (CustomerBuyGoodsOnline)</option>
+            </select></div>
+            <div class="sm:col-span-2 lg:col-span-3"><label class="field-label">Callback URL <span class="normal-case font-normal">(optional; leave blank to use the generated site URL)</span></label><input type="url" name="mpesa_callback_url" value="{{ old('mpesa_callback_url', $settings['mpesa_callback_url'] ?? '') }}" placeholder="{{ route('mpesa.callback') }}" class="field"></div>
+            <div><label class="field-label">Consumer Key</label><input type="text" name="mpesa_consumer_key" value="{{ old('mpesa_consumer_key') }}" placeholder="{{ filled($settings['mpesa_consumer_key'] ?? null) ? 'Saved — leave blank to keep' : '' }}" class="field" autocomplete="off"></div>
+            <div><label class="field-label">Consumer Secret</label><input type="password" name="mpesa_consumer_secret" value="{{ old('mpesa_consumer_secret') }}" placeholder="{{ filled($settings['mpesa_consumer_secret'] ?? null) ? 'Saved — leave blank to keep' : '' }}" class="field" autocomplete="off"></div>
+            <div><label class="field-label">Lipa Na M-Pesa Passkey</label><input type="password" name="mpesa_passkey" value="{{ old('mpesa_passkey') }}" placeholder="{{ filled($settings['mpesa_passkey'] ?? null) ? 'Saved — leave blank to keep' : '' }}" class="field" autocomplete="off"></div>
         </div>
-        <p class="text-[11px] text-muted">Callback URL registered with Daraja: <code class="bg-surface px-2 py-1 text-ink">{{ route('mpesa.callback') }}</code></p>
+        <p class="text-[11px] text-muted">Callback URL registered with Daraja: <code class="bg-surface px-2 py-1 text-ink break-all">{{ filled($settings['mpesa_callback_url'] ?? null) ? $settings['mpesa_callback_url'] : route('mpesa.callback') }}</code></p>
         <button type="submit" class="btn-bag text-xs">SAVE ALL SETTINGS</button>
     </div>
 </form>

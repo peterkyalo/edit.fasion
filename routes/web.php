@@ -54,6 +54,14 @@ Route::middleware('auth')->group(function () {
 Route::post('/newsletter', [Store\NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 Route::get('/info', [Store\PageController::class, 'info'])->name('info');
 
+// M-Pesa STK Push
+Route::get('/mpesa/pay/{order:order_number}', [Store\MpesaController::class, 'show'])->name('mpesa.pay');
+Route::post('/mpesa/initiate', [Store\MpesaController::class, 'initiate'])->name('mpesa.initiate');
+Route::get('/mpesa/payments/{payment}/status', [Store\MpesaController::class, 'status'])->name('mpesa.status');
+Route::post('/mpesa/payments/{payment}/simulate', [Store\MpesaController::class, 'simulate'])->name('mpesa.simulate');
+Route::post('/mpesa/callback', [Store\MpesaController::class, 'callback'])->name('mpesa.callback');
+Route::post('/mpesa/order/{order:order_number}/cancel', [Store\MpesaController::class, 'cancel'])->name('mpesa.cancel');
+
 // ------------------------------------------------------------------
 // Admin Dashboard
 // ------------------------------------------------------------------
