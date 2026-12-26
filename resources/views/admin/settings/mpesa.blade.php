@@ -70,15 +70,24 @@
         <div class="grid sm:grid-cols-2 gap-5 mt-5">
             <div class="sm:col-span-2">
                 <label class="field-label" for="mpesa_consumer_key">Consumer key</label>
-                <input id="mpesa_consumer_key" type="password" name="mpesa_consumer_key" value="{{ old('mpesa_consumer_key') }}" placeholder="{{ filled($settings['mpesa_consumer_key'] ?? null) ? 'Saved — leave blank to keep' : 'Enter Daraja consumer key' }}" class="field" autocomplete="off">
+                <div class="relative">
+                    <input id="mpesa_consumer_key" type="password" name="mpesa_consumer_key" value="{{ old('mpesa_consumer_key', $settings['mpesa_consumer_key'] ?? '') }}" placeholder="Enter Daraja consumer key" class="field pr-12" autocomplete="off">
+                    <button type="button" class="credential-toggle absolute right-1.5 top-1/2 -translate-y-1/2 h-8 px-2 text-[10px] font-bold uppercase bg-white" data-target="mpesa_consumer_key" aria-label="Show consumer key">Show</button>
+                </div>
             </div>
             <div>
                 <label class="field-label" for="mpesa_consumer_secret">Consumer secret</label>
-                <input id="mpesa_consumer_secret" type="password" name="mpesa_consumer_secret" value="{{ old('mpesa_consumer_secret') }}" placeholder="{{ filled($settings['mpesa_consumer_secret'] ?? null) ? 'Saved — leave blank to keep' : 'Enter Daraja consumer secret' }}" class="field" autocomplete="off">
+                <div class="relative">
+                    <input id="mpesa_consumer_secret" type="password" name="mpesa_consumer_secret" value="{{ old('mpesa_consumer_secret', $settings['mpesa_consumer_secret'] ?? '') }}" placeholder="Enter Daraja consumer secret" class="field pr-12" autocomplete="off">
+                    <button type="button" class="credential-toggle absolute right-1.5 top-1/2 -translate-y-1/2 h-8 px-2 text-[10px] font-bold uppercase bg-white" data-target="mpesa_consumer_secret" aria-label="Show consumer secret">Show</button>
+                </div>
             </div>
             <div>
                 <label class="field-label" for="mpesa_passkey">Lipa Na M-Pesa passkey</label>
-                <input id="mpesa_passkey" type="password" name="mpesa_passkey" value="{{ old('mpesa_passkey') }}" placeholder="{{ filled($settings['mpesa_passkey'] ?? null) ? 'Saved — leave blank to keep' : 'Enter Daraja passkey' }}" class="field" autocomplete="off">
+                <div class="relative">
+                    <input id="mpesa_passkey" type="password" name="mpesa_passkey" value="{{ old('mpesa_passkey', $settings['mpesa_passkey'] ?? '') }}" placeholder="Enter Daraja passkey" class="field pr-12" autocomplete="off">
+                    <button type="button" class="credential-toggle absolute right-1.5 top-1/2 -translate-y-1/2 h-8 px-2 text-[10px] font-bold uppercase bg-white" data-target="mpesa_passkey" aria-label="Show passkey">Show</button>
+                </div>
             </div>
         </div>
     </div>
@@ -87,4 +96,16 @@
         <button type="submit" class="btn-bag text-xs px-6">SAVE M-PESA CONFIGURATION</button>
     </div>
 </form>
+
+<script>
+document.querySelectorAll('.credential-toggle').forEach((button) => {
+    button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.target);
+        const reveal = input.type === 'password';
+        input.type = reveal ? 'text' : 'password';
+        button.textContent = reveal ? 'Hide' : 'Show';
+        button.setAttribute('aria-label', `${reveal ? 'Hide' : 'Show'} ${button.dataset.target.replace('mpesa_', '').replaceAll('_', ' ')}`);
+    });
+});
+</script>
 @endsection
