@@ -17,8 +17,9 @@ button {
     cursor: pointer;
     border-radius: 8px;
     min-height: 32px;
-    border: 1px solid #d2d2d2;
-    background: #fff;
+    border: 1px solid #c9c9c9;
+    background: #f2f2f2;
+    color: #2d2d2d;
     padding: 0.45rem 0.75rem;
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.10);
     transition:
@@ -30,6 +31,9 @@ button {
 }
 button:hover:not(:disabled) {
     transform: translateY(-1px);
+    background: #dedede;
+    border-color: #b8b8b8;
+    box-shadow: 0 5px 12px rgb(0 0 0 / 0.16);
 }
 button:active:not(:disabled) {
     transform: translateY(0);
@@ -66,6 +70,65 @@ button:disabled {
 .btn-bag { border-color: var(--color-bag); }
 .btn-dark { border-color: var(--color-ink); }
 .btn-outline { border-width: 2px; border-color: #000; }
+
+.admin-shell table td:last-child a,
+.admin-shell table td:last-child button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    border: 1px solid #c9c9c9;
+    background: #f2f2f2;
+    color: #2d2d2d;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.10);
+}
+.admin-shell table td:last-child a:hover,
+.admin-shell table td:last-child button:hover {
+    background: #dedede;
+    border-color: #b8b8b8;
+    color: #000;
+}
+.admin-shell table td:last-child button.text-sale,
+.admin-shell table td:last-child a.text-sale {
+    border-color: rgb(208 19 69 / 0.35);
+    background: rgb(208 19 69 / 0.09);
+    color: #d01345;
+}
+.admin-shell table td:last-child button.text-sale:hover,
+.admin-shell table td:last-child a.text-sale:hover {
+    background: rgb(208 19 69 / 0.18);
+    border-color: rgb(208 19 69 / 0.55);
+}
+
+.admin-shell a[href*="/edit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    border: 1px solid #018849;
+    border-radius: 8px;
+    background: #018849;
+    color: #fff;
+    padding: 0.45rem 0.75rem;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.10);
+}
+.admin-shell a[href*="/edit"]:hover {
+    background: #016c39;
+    border-color: #016c39;
+    color: #fff;
+}
+.admin-shell table td:last-child a[href*="/edit"] {
+    border: 1px solid #018849;
+    background: #018849;
+    color: #fff;
+}
+.admin-shell table td:last-child a[href*="/edit"]:hover {
+    background: #016c39;
+    border-color: #016c39;
+    color: #fff;
+}
 
 .admin-shell aside button {
     color: #c8c8c8;
