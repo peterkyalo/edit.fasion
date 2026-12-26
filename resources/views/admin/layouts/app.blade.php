@@ -27,7 +27,7 @@
 @endphp
 <div class="flex min-h-screen">
     {{-- Sidebar --}}
-    <aside class="w-[240px] shrink-0 bg-ink text-white flex flex-col fixed inset-y-0 left-0 z-40 -translate-x-full transition-transform lg:translate-x-0" id="admin-sidebar">
+    <aside class="admin-sidebar w-[240px] shrink-0 bg-ink text-white flex flex-col fixed inset-y-0 left-0 z-40 -translate-x-full transition-transform lg:translate-x-0" id="admin-sidebar">
         <div class="h-[68px] px-5 flex items-center justify-between border-b border-white/10">
             <a href="{{ route('admin.dashboard') }}" class="text-[28px] font-black uppercase tracking-tighter leading-none">EDIT<span class="text-lime">.</span></a>
             <span class="text-[10px] font-black uppercase tracking-widest border border-lime text-lime px-1.5 py-0.5">ADMIN</span>
@@ -51,7 +51,7 @@
     </aside>
 
     {{-- Main content --}}
-    <div class="flex-1 min-w-0 flex flex-col lg:ml-[240px]">
+    <div class="admin-main flex-1 min-w-0 flex flex-col">
         <header class="h-[68px] bg-white border-b border-hairline px-5 sm:px-8 flex items-center justify-between sticky top-0 z-30">
             <div class="flex items-center gap-3">
                 <button type="button" id="admin-menu-btn" class="lg:hidden p-1.5" aria-label="Menu">

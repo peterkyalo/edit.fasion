@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@media (min-width: 1024px) {
+    .admin-sidebar {
+        width: 240px;
+        transform: translateX(0);
+    }
+
+    .admin-main {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+    }
+}
+
 @theme {
     --font-sans: "Jost", "Futura PT", "Tahoma", "Geneva", "Verdana", Arial, sans-serif;
 
